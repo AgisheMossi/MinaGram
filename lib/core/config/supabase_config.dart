@@ -1,5 +1,5 @@
 /// Configuration Supabase injectée au moment de la compilation.
-/// Ne jamais mettre de clé secrète/service_role dans une application mobile.
+/// Utiliser uniquement une clé publishable/anon publique, jamais service_role.
 abstract final class SupabaseConfig {
   static const url = String.fromEnvironment('SUPABASE_URL');
   static const publishableKey =
@@ -7,9 +7,11 @@ abstract final class SupabaseConfig {
 
   static bool get isConfigured {
     final uri = Uri.tryParse(url);
+    final isPublicKey = publishableKey.startsWith('sb_publishable_') ||
+        publishableKey.startsWith('eyJ');
     return uri != null &&
         uri.scheme == 'https' &&
         uri.host.isNotEmpty &&
-        publishableKey.startsWith('sb_publishable_');
+        isPublicKey;
   }
 }
