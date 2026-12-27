@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../calls/calls_screen.dart';
 import '../chats/chats_screen.dart';
