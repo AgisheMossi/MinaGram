@@ -1,0 +1,88 @@
+name: MinaGram - Builds Android et iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Construire APK Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Générer les plateformes natives
+        run: flutter create . --platforms=android,ios
+
+      - name: Installer les dépendances
+        run: flutter pub get
+
+      - name: Vérifier le code
+        run: flutter analyze
+
+      - name: Construire l'APK
+        run: flutter build apk --release
+
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinaGram-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios:
+    name: Préparer la compilation iOS
+    runs-on: macos-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Générer les plateformes natives
+        run: flutter create . --platforms=android,ios
+
+      - name: Installer les dépendances
+        run: flutter pub get
+
+      - name: Vérifier le code
+        run: flutter analyze
+
+      - name: Construire iOS sans signature
+        run: flutter build ios --release --no-codesign
+
+      - name: Archiver l'application iOS non signée
+        run: |
+          cd build/ios/iphoneos
+          zip -r MinaGram-iOS-unsigned.zip Runner.app
+
+      - name: Publier l'artefact iOS
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinaGram-iOS-unsigned
+          path: build/ios/iphoneos/MinaGram-iOS-unsigned.zip
+          if-no-files-found: error
+          retention-days: 14
