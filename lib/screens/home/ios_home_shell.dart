@@ -1,5 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:material_ui/material_ui.dart' show Widget;
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../calls/calls_screen.dart';
@@ -29,10 +29,14 @@ class IosHomeShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
     return CupertinoTheme(
-      data: const CupertinoThemeData(
+      data: CupertinoThemeData(
+        brightness: brightness,
         primaryColor: AppColors.violet,
-        barBackgroundColor: CupertinoColors.systemBackground,
+        barBackgroundColor: brightness == Brightness.dark
+            ? CupertinoColors.black
+            : CupertinoColors.systemBackground,
       ),
       child: CupertinoTabScaffold(
         tabBar: CupertinoTabBar(
