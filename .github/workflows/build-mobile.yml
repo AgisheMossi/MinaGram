@@ -7,7 +7,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -51,6 +51,14 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publier l'APK directement (sans ZIP)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: MinaGram - Build ${{ github.run_number }}
+          body: APK Android de MinaGram, prêt à installer.
+          files: build/app/outputs/flutter-apk/app-release.apk
 
   ios:
     name: Préparer la compilation iOS
