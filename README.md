@@ -30,4 +30,10 @@ La commande `flutter create` génère les dossiers natifs Android et iOS avec le
 
 ## Sécurité
 
-Le chiffrement de bout en bout sera fondé sur un protocole et une bibliothèque cryptographiques éprouvés et audités. Aucun algorithme maison ne sera utilisé. Ne jamais committer de clés privées, mots de passe ou secrets.
+Le dépôt intègre une première barrière de sécurité dans GitHub Actions : analyse de l'historique Git à la recherche de secrets exposés avec Gitleaks. Les permissions des workflows sont limitées au strict nécessaire : seul le job Android peut publier une release.
+
+Règles : ne jamais committer de mots de passe, clés privées, certificats, jetons ou fichiers de signature. Conserver `pubspec.lock` dans Git pour rendre les dépendances reproductibles. Les politiques RLS devront protéger chaque table et chaque bucket Supabase. Le chiffrement de bout en bout devra utiliser une implémentation reconnue et auditée, jamais un algorithme maison.
+
+**État actuel :** l'authentification, Supabase, les règles RLS, le stockage privé et le chiffrement des conversations ne sont pas encore implémentés. Ne pas utiliser l'application pour échanger des données sensibles avant leur mise en place et leur audit.
+
+Voir [SECURITY.md](SECURITY.md) pour la politique de sécurité et la feuille de route.
