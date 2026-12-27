@@ -79,14 +79,14 @@ class IosHomeShell extends StatelessWidget {
                         children: [
                           CupertinoButton(
                             padding: const EdgeInsets.symmetric(horizontal: 7),
-                            minSize: 0,
+                            minimumSize: Size.zero,
                             onPressed: () {},
                             child: const Icon(CupertinoIcons.search),
                           ),
                           if (index == 0)
                             CupertinoButton(
                               padding: const EdgeInsets.only(left: 7),
-                              minSize: 0,
+                              minimumSize: Size.zero,
                               onPressed: () {},
                               child: const Icon(CupertinoIcons.square_pencil),
                             ),
