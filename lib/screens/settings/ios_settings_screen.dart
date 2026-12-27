@@ -21,7 +21,7 @@ class _IosSettingsScreenState extends State<IosSettingsScreen> {
           padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
           child: Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 31,
                 backgroundColor: Color(0xFFEDE7FF),
                 child: Icon(
@@ -30,8 +30,8 @@ class _IosSettingsScreenState extends State<IosSettingsScreen> {
                   color: Color(0xFF6D28D9),
                 ),
               ),
-              const SizedBox(width: 14),
-              const Expanded(
+              SizedBox(width: 14),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -53,7 +53,7 @@ class _IosSettingsScreenState extends State<IosSettingsScreen> {
                   ],
                 ),
               ),
-              const CupertinoListTileChevron(),
+              CupertinoListTileChevron(),
             ],
           ),
         ),
