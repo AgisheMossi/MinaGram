@@ -7,7 +7,7 @@ build/
 .flutter-plugins-dependencies
 .metadata
 coverage/
-*.lock
+# Keep pubspec.lock committed for reproducible application builds.
 
 # IDE
 .idea/
@@ -26,7 +26,28 @@ ios/.symlinks/
 ios/Flutter/Generated.xcconfig
 ios/Flutter/ephemeral/
 
-# Secrets
+# Android signing material and local configuration
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+google-services.json
+
+# Apple signing material and provisioning
+*.mobileprovision
+*.p8
+*.cer
+*.provisionprofile
+GoogleService-Info.plist
+
+# Private keys and certificates
+*.pem
+*.key
+*.crt
+*.der
+
+# Local environment files
 .env
 .env.*
 !.env.example
