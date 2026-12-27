@@ -7,12 +7,27 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  security:
+    name: Analyse de sécurité
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer tout l'historique
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Détecter les secrets exposés
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   android:
     name: Construire APK Android
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -63,6 +78,8 @@ jobs:
   ios:
     name: Préparer la compilation iOS
     runs-on: macos-latest
+    permissions:
+      contents: read
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
