@@ -17,8 +17,8 @@ class _IosSettingsScreenState extends State<IosSettingsScreen> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
           child: Row(
             children: [
               const CircleAvatar(
