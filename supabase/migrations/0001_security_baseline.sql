@@ -11,6 +11,9 @@ create table if not exists public.profiles (
   )
 );
 
+create unique index if not exists profiles_username_lower_unique
+on public.profiles (lower(username)) where username is not null;
+
 alter table public.profiles enable row level security;
 alter table public.profiles force row level security;
 
