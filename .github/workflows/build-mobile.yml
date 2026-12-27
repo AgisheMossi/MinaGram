@@ -24,6 +24,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   android:
+    needs: security
     name: Construire APK Android
     runs-on: ubuntu-latest
     permissions:
@@ -76,6 +77,7 @@ jobs:
           files: build/app/outputs/flutter-apk/app-release.apk
 
   ios:
+    needs: security
     name: Préparer la compilation iOS
     runs-on: macos-latest
     permissions:
