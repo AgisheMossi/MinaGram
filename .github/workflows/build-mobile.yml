@@ -38,6 +38,9 @@ jobs:
       - name: Vérifier le code
         run: flutter analyze
 
+      - name: Exécuter les tests
+        run: flutter test
+
       - name: Construire l'APK
         run: flutter build apk --release
 
@@ -70,6 +73,9 @@ jobs:
 
       - name: Vérifier le code
         run: flutter analyze
+
+      - name: Exécuter les tests
+        run: flutter test
 
       - name: Construire iOS sans signature
         run: flutter build ios --release --no-codesign
